@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Report - Pinoy Videoke{% endblock %}
+{% block content %}
+<h1>Report &amp; Feedback</h1>
+{% if error %}<p class="notice bad" role="alert">{{ error }}</p>{% endif %}
+<form class="card" method="post" data-once>
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label for="type">Report type</label>
+  <select id="type" name="type">
+    {% for key, label in types.items() %}
+    <option value="{{ key }}" {% if values.type == key %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <label for="title">Title</label>
+  <input id="title" name="title" maxlength="120" required value="{{ values.title }}">
+  <label for="description">Description</label>
+  <textarea id="description" name="description" rows="8" maxlength="5000" required>{{ values.description }}</textarea>
+  <button class="primary">Send Report</button>
+  <p class="muted">Do not include passwords or access codes.</p>
+</form>
+{% endblock %}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <title>{% block title %}Pinoy Videoke{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <script src="/static/app.js" defer></script>
+</head>
+<body class="accent-{{ prefs.accent }}" data-keep-awake="{{ prefs.keep_awake }}">
+  {% if user %}
+  <header>
+    <a class="brand" href="{{ url_for('home') }}">&#9834; Pinoy Videoke 3.0</a>
+    <nav>
+      <a href="{{ url_for('report') }}">Report</a>
+      <a href="{{ url_for('settings') }}">Settings</a>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="link">Sign out</button>
+      </form>
+    </nav>
+  </header>
+  {% endif %}
+  <main>
+    {% for category, text in get_flashed_messages(with_categories=true) %}
+      <p class="notice {{ category }}" role="status">{{ text }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  {% if user %}
+  <button type="button" id="fullscreen" hidden
+          class="fab {{ prefs.button_position|lower|replace(' ', '-') }}">Fullscreen</button>
+  {% endif %}
+</body>
+</html>

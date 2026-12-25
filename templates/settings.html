@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Settings - Pinoy Videoke{% endblock %}
+{% macro select(name, label) %}
+<label for="{{ name }}">{{ label }}</label>
+<select id="{{ name }}" name="{{ name }}">
+  {% for option in choices[name] %}<option {% if prefs[name] == option %}selected{% endif %}>{{ option }}</option>{% endfor %}
+</select>
+{% endmacro %}
+{% macro toggle(name, label) %}
+<label class="check"><input type="checkbox" name="{{ name }}" {% if prefs[name] == "on" %}checked{% endif %}> {{ label }}</label>
+{% endmacro %}
+{% block content %}
+<h1>Settings</h1>
+<form class="card" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <h2>Display</h2>
+  {{ select("display_style", "Display style") }}
+  {{ select("video_fit", "Video fit") }}
+  <fieldset class="swatches">
+    <legend>Accent color</legend>
+    {% for n in choices.accent %}
+    <label class="swatch accent-{{ n }}"><input type="radio" name="accent" value="{{ n }}" aria-label="Accent color {{ loop.index }}" {% if prefs.accent == n %}checked{% endif %}><span></span></label>
+    {% endfor %}
+  </fieldset>
+  <h2>Karaoke controls</h2>
+  {{ toggle("show_controls", "Show controls") }}
+  {{ toggle("show_queue", "Show song queue") }}
+  {{ select("button_position", "Fullscreen button position") }}
+  <h2>Screen</h2>
+  {{ toggle("keep_awake", "Keep screen awake") }}
+  <button class="primary">Save Settings</button>
+  <button name="reset" value="1">Restore defaults</button>
+  <p class="muted">Saved in this browser. Video and control options take effect once a karaoke player is added.</p>
+</form>
+{% endblock %}
